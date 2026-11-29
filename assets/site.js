@@ -174,10 +174,11 @@
   function setFavicons(isDark) {
     var suffix = isDark ? 'dark' : 'light';
     var ids = { 'favicon-ico': 'favicon-' + suffix + '.ico', 'favicon-32': 'favicon-32-' + suffix + '.png',
-      'favicon-192': 'favicon-192-' + suffix + '.png', 'favicon-apple': 'apple-touch-icon-' + suffix + '.png' };
+      'favicon-192': 'favicon-192-' + suffix + '.png', 'favicon-apple': 'apple-touch-icon-' + suffix + '.png',
+      'favicon-svg': 'favicon-' + suffix + '.svg' };
     Object.keys(ids).forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.href = base + 'favicon/' + ids[id] + '?v=grid2';
+      if (el) el.href = base + 'favicon/' + ids[id] + '?v=grid3';
     });
   }
 
