@@ -157,6 +157,17 @@
       -webkit-text-stroke: 0.7px currentColor;
     }
     .rl-section h2 a { color: inherit; text-decoration: none; }
+    /* a subheading within a section, as the article's labels */
+    .rl-section h3 {
+      margin: 40px 0 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      scroll-margin-top: 40px;
+    }
+    .rl-section h3 a { color: inherit; text-decoration: none; }
     .rl-note {
       margin: 0 0 8px;
       font-size: 20px;
@@ -230,7 +241,7 @@
         <p class="rl-epigraph">&lsquo;Books are the carriers of civilization&rsquo;<cite>Barbara W. Tuchman</cite></p>
         <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisational: Reading List</a></h1>
         <p class="page-intro">An entry into the civilisation research paradigm</p>
-        <p class="rl-count">41 readings in 9 sections</p>
+        <p class="rl-count">41 readings in 8 sections</p>
         <ul class="rl-contents" aria-label="Sections">
           <li><a href="#civilisational-mechanics">Civilisational Mechanics</a></li>
           <li><a href="#civilisation-design">Civilisation Design</a></li>
@@ -240,7 +251,6 @@
           <li><a href="#metamodernism">Metamodernism</a></li>
           <li><a href="#macrostrategy">Macrostrategy</a></li>
           <li><a href="#macroeconomics">Macroeconomics</a></li>
-          <li><a href="#classics">Classics</a></li>
         </ul>
       </div>
     </div>
@@ -312,14 +322,16 @@
           <li class="rl-entry">
             <a class="rl-title" href="https://youtu.be/WVEP0zAK-xQ?si=xUWgCbw1TbiMt7ng" target="_blank" rel="noopener">The Three Attractors Model</a>
             <span class="rl-meta">Daniel Schmachtenberger &middot; Greenpill (2022)</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://youtu.be/wbTEyaeHNuo?si=y_Z0XOkrord8lF19" target="_blank" rel="noopener">In Search of the Third Attractor</a>
-            <span class="rl-meta">Project Liminality</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.lesswrong.com/posts/TxPeQ85yxpcdfq2wg/metacrisis-as-a-framework-for-ai-governance" target="_blank" rel="noopener">The Metacrisis as a Framework for AI Governance</a>
-            <span class="rl-meta">Jonah Wilberg &middot; <em>The Wider Angle</em> &amp; <em>LessWrong</em> (2025)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://youtu.be/wbTEyaeHNuo?si=y_Z0XOkrord8lF19" target="_blank" rel="noopener">In Search of the Third Attractor</a>
+                <span class="rl-meta">Project Liminality</span>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://www.lesswrong.com/posts/TxPeQ85yxpcdfq2wg/metacrisis-as-a-framework-for-ai-governance" target="_blank" rel="noopener">The Metacrisis as a Framework for AI Governance</a>
+                <span class="rl-meta">Jonah Wilberg &middot; <em>The Wider Angle</em> &amp; <em>LessWrong</em> (2025)</span>
+              </li>
+            </ul>
           </li>
           <li class="rl-entry">
             <a class="rl-title" href="https://nickbostrom.com/papers/vulnerable.pdf" target="_blank" rel="noopener">The Vulnerable World Hypothesis</a>
@@ -468,10 +480,7 @@
             </ul>
           </li>
         </ul>
-      </section>
-
-      <section class="rl-section" id="classics">
-        <h2><a class="heading-link" href="#classics">Classics</a></h2>
+        <h3 id="classics"><a class="heading-link" href="#classics">Classics</a></h3>
         <ul class="rl-list">
           <li class="rl-entry">
             <a class="rl-title" href="http://www.econ.yale.edu/smith/econ116a/keynes1.pdf" target="_blank" rel="noopener">Economic Possibilities for Our Grandchildren</a>
