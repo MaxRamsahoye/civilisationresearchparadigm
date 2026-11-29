@@ -140,8 +140,24 @@
     }
 
     .rl-main {
-      padding: 24px 24px 120px;
+      padding: 24px 24px 96px;
       box-sizing: content-box;
+    }
+
+    /* the CRI articles in the band's colour, edge to edge, as the top band */
+    .rl-band {
+      background: var(--band-bg);
+      padding: 8px 24px 112px;
+    }
+    .rl-band-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .rl-band .rl-title { color: var(--canvas-ink); }
+    /* the corner name and up arrow take the band's colours over it too */
+    html:not([data-theme]) :is(.site-title, .scroll-top-btn).over-rl-band {
+      --canvas-ink: var(--inverse-ink);
+      color: var(--inverse-ink);
     }
     .rl-section {
       scroll-margin-top: 40px;
@@ -500,7 +516,10 @@
           </li>
         </ul>
       </section>
+    </div>
 
+    <div class="rl-band on-band">
+      <div class="rl-band-inner">
       <section class="rl-section" id="cri-research-articles">
         <h2><a class="heading-link" href="#cri-research-articles">CRI Research Articles</a></h2>
         <p class="rl-note">Research from the Civilization Research Institute, and from the work that preceded it: The Consilience Project and Daniel Schmachtenberger&rsquo;s writing at Civilization Emerging.</p>
@@ -572,6 +591,7 @@
           </li>
         </ul>
       </section>
+      </div>
     </div>
   </main>
 
@@ -591,6 +611,24 @@
   </script>
 
   <a class="site-title" href="../">Civilisational<br>Paradigm</a>
+  <script>
+    // (the site's script lightens the corner controls over the top band; this
+    // does the same over the band of CRI articles further down)
+    (function () {
+      var band = document.querySelector('.rl-band');
+      var els = document.querySelectorAll('.site-title, .scroll-top-btn');
+      function update() {
+        var b = band.getBoundingClientRect();
+        Array.prototype.forEach.call(els, function (el) {
+          var r = el.getBoundingClientRect(), mid = (r.top + r.bottom) / 2;
+          el.classList.toggle('over-rl-band', mid > b.top && mid < b.bottom);
+        });
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 
   <script src="../assets/site.js?v=1833845a" data-base="../"></script>
   <script src="../assets/tools.js?v=dd03ecf4"></script>
